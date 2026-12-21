@@ -1,0 +1,6 @@
+{
+  "name": "FrameCut",
+  "description": "Trình chỉnh sửa và cắt ghép video chuyên nghiệp ngay trên điện thoại Android. Hỗ trợ cắt, chia, ghép chuyển cảnh, nhạc nền và xuất video chất lượng cao trực tiếp trên thiết bị.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
