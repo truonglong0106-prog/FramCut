@@ -29,18 +29,31 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install web dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web app
         run: npm run build
 
       - name: Add Capacitor Android project
         run: |
-          npm install --no-save @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
+          npm install --no-save --legacy-peer-deps @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Apply FrameCut launcher icons
+        run: |
+          for density in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            dir="android/app/src/main/res/mipmap-${density%:*}"
+            size="${density#*:}"
+            if [ -d "$dir" ] && command -v convert >/dev/null 2>&1; then
+              convert public/pwa-512x512.png -resize "${size}x${size}" "$dir/ic_launcher.png"
+              convert public/pwa-512x512.png -resize "${size}x${size}" "$dir/ic_launcher_round.png"
+              convert public/pwa-maskable-512x512.png -resize "${size}x${size}" "$dir/ic_launcher_foreground.png"
+            fi
+          done
+        continue-on-error: true
 
       - name: Build debug APK with Gradle
         working-directory: android
